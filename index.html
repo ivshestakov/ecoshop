@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greenwashing? Досить. · ECOSHOP</title>
+<meta name="description" content="42% еко-claims — це брехня. Ми — ні. 7 прапорів, 2 хвилини, один QR. Перевір.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic,cyrillic-ext,latin" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fafaf7;
+    --ink:#000000;
+    --card:#ffffff;
+    --lime:#d8ff00;
+    --acid:#e8ff2e;
+    --red:#ff3131;
+    --soft:#303030;
+    --line:#000;
+    --disp:"Unbounded", system-ui, sans-serif;
+    --text:"Inter", system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block;background:#000}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+  .wrap{max-width:1440px;margin:0 auto;padding:0 56px}
+  @media (max-width:860px){.wrap{padding:0 20px}}
+  h1,h2,h3{font-family:var(--disp);font-weight:900;line-height:.92;letter-spacing:-.03em;color:var(--ink);text-transform:uppercase}
+  h1{font-size:clamp(56px,14vw,220px)}
+  h2{font-size:clamp(40px,8vw,110px)}
+  h3{font-size:clamp(22px,3vw,38px);line-height:1.05;font-weight:800}
+  p{font-size:clamp(15px,1.3vw,18px);max-width:62ch}
+  .label{font-family:var(--disp);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .rule{height:2px;background:var(--ink);border:0}
+
+  /* HEADER */
+  header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:2px solid var(--ink)}
+  .nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:16px 0;gap:24px}
+  .logo{font-family:var(--disp);font-weight:900;font-size:22px;letter-spacing:-.02em;text-transform:uppercase}
+  .logo span{background:var(--lime);padding:2px 8px;margin-right:4px}
+  .nav ul{display:flex;gap:28px;list-style:none;justify-self:end;align-items:center}
+  .nav ul a{font-family:var(--disp);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .nav ul a:hover{background:var(--lime);padding:2px 4px}
+  .nav-cta{background:var(--ink);color:#fff;padding:12px 20px;font-family:var(--disp);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;border:2px solid var(--ink);transition:all .15s}
+  .nav-cta:hover{background:var(--lime);color:var(--ink)}
+  @media (max-width:860px){.nav{grid-template-columns:1fr auto}.nav ul{display:none}}
+
+  /* MARQUEE */
+  .marquee{background:var(--ink);color:var(--lime);border-bottom:2px solid var(--ink);overflow:hidden;padding:10px 0;font-family:var(--disp);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;white-space:nowrap}
+  .marquee-track{display:inline-flex;gap:56px;animation:marq 28s linear infinite}
+  @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .marquee span::before{content:"●";color:var(--lime);margin-right:16px}
+
+  /* HERO */
+  .hero{padding:64px 0 48px;border-bottom:2px solid var(--ink)}
+  .hero h1 span{background:var(--lime);padding:0 .1em;display:inline-block;transform:rotate(-1.5deg);margin:0 .05em}
+  .hero h1 em{font-style:italic;text-decoration:line-through;text-decoration-thickness:12px;text-decoration-color:var(--red);font-weight:900}
+  .hero-sub{display:grid;grid-template-columns:2fr 1fr;gap:48px;margin-top:48px;align-items:end;padding-top:32px;border-top:2px solid var(--ink)}
+  .hero-sub p{font-size:20px;line-height:1.35;font-weight:500;max-width:38ch}
+  .hero-sub .stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-family:var(--disp)}
+  .hero-sub .stats b{display:block;font-size:42px;font-weight:900;line-height:1;margin-bottom:6px}
+  .hero-sub .stats span{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  @media (max-width:860px){.hero-sub{grid-template-columns:1fr;gap:24px}}
+
+  /* STAT BLOCK */
+  .stat{background:var(--lime);padding:100px 0;border-bottom:2px solid var(--ink);position:relative;overflow:hidden}
+  .stat .huge{font-family:var(--disp);font-weight:900;font-size:clamp(160px,34vw,520px);line-height:.85;letter-spacing:-.06em;color:var(--ink)}
+  .stat .huge .pct{font-size:.35em;vertical-align:super}
+  .stat-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end}
+  .stat p{font-size:clamp(18px,2vw,26px);font-weight:600;line-height:1.3;max-width:36ch}
+  .stat .src{font-family:var(--disp);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:24px;font-weight:700}
+  .stat::after{content:"★";position:absolute;top:40px;right:-20px;font-size:200px;opacity:.08;font-family:var(--disp)}
+  @media (max-width:860px){.stat-grid{grid-template-columns:1fr}}
+
+  /* FLAGS */
+  .flags{padding:100px 0;border-bottom:2px solid var(--ink)}
+  .flags > .wrap > header{display:grid;grid-template-columns:auto 1fr;gap:48px;margin-bottom:80px;align-items:end}
+  .flags > .wrap > header h2 em{background:var(--red);color:#fff;font-style:normal;padding:0 .1em}
+  .flags > .wrap > header p{font-size:18px;max-width:30ch;font-weight:500}
+  .flag{display:grid;grid-template-columns:.5fr 2fr 1fr;gap:0;border-top:2px solid var(--ink);padding:48px 0;align-items:start}
+  .flag:last-of-type{border-bottom:2px solid var(--ink)}
+  .flag-num{font-family:var(--disp);font-weight:900;font-size:clamp(110px,14vw,220px);line-height:.85;color:var(--ink);letter-spacing:-.05em}
+  .flag-body{padding-right:32px}
+  .flag-body .label{margin-bottom:18px;color:var(--red);display:inline-block;background:var(--ink);color:var(--lime);padding:4px 10px}
+  .flag-body h3{margin-bottom:20px;max-width:22ch}
+  .flag-body p{margin-bottom:14px;font-size:16px}
+  .flag-card{background:var(--card);border:2px solid var(--ink);padding:24px;position:relative}
+  .flag-card::before{content:"✕";position:absolute;top:-12px;left:-12px;background:var(--red);color:#fff;width:32px;height:32px;display:grid;place-items:center;font-weight:900;font-size:18px;border:2px solid var(--ink);font-family:var(--disp)}
+  .flag-card h4{font-family:var(--disp);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;margin-bottom:10px}
+  .flag-card p{font-size:15px;font-weight:500;color:var(--ink)}
+  @media (max-width:960px){.flag{grid-template-columns:1fr;gap:20px}.flag-num{font-size:96px}}
+
+  /* CHECKLIST */
+  .check{background:var(--ink);color:var(--bg);padding:100px 0;border-bottom:2px solid var(--ink)}
+  .check h2{color:var(--bg)}
+  .check h2 em{background:var(--lime);color:var(--ink);font-style:normal;padding:0 .1em}
+  .check-intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:64px}
+  .check-intro p{color:rgba(250,250,247,.8);font-size:18px;max-width:40ch}
+  .check-list{list-style:none;counter-reset:c;display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:2px solid var(--bg)}
+  .check-list li{counter-increment:c;padding:28px 24px;border-bottom:2px solid var(--bg);border-right:2px solid var(--bg);display:flex;gap:20px;align-items:flex-start;transition:background .15s}
+  .check-list li:nth-child(2n){border-right:0}
+  .check-list li:hover{background:var(--lime);color:var(--ink)}
+  .check-list li::before{content:counter(c,decimal-leading-zero);font-family:var(--disp);font-weight:900;font-size:36px;line-height:1;color:var(--lime);min-width:60px}
+  .check-list li:hover::before{color:var(--ink)}
+  .check-list li .q{display:flex;flex-direction:column;gap:10px}
+  .check-list li .q-title{font-family:var(--disp);font-size:16px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+  .check-list li .q-desc{font-family:var(--text);font-size:14px;font-weight:400;line-height:1.45;color:rgba(250,250,247,.72)}
+  .check-list li:hover .q-desc{color:rgba(0,0,0,.72)}
+  .score-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;font-family:var(--disp)}
+  .score-legend > div{padding:36px 28px 32px;border:2px solid var(--bg);position:relative;transition:all .15s}
+  .score-legend > div:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--bg)}
+  .score-legend .icon{display:block;width:96px;height:96px;margin-bottom:28px;stroke-linecap:square;stroke-linejoin:miter}
+  .score-legend .g1 .icon{color:var(--lime)}
+  .score-legend .g2 .icon{color:#ffda3a}
+  .score-legend .g3 .icon{color:var(--red)}
+  .score-legend b{display:block;font-size:52px;font-weight:900;line-height:1;margin-bottom:14px;letter-spacing:-.03em}
+  .score-legend .g1 b{color:var(--lime)}
+  .score-legend .g2 b{color:#ffda3a}
+  .score-legend .g3 b{color:var(--red)}
+  .score-legend span{font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;display:block;line-height:1.3}
+  @media (max-width:860px){.check-intro{grid-template-columns:1fr}.check-list{grid-template-columns:1fr}.check-list li{border-right:0}.score-legend{grid-template-columns:1fr}}
+
+  /* TRUST */
+  .trust{padding:120px 0;border-bottom:2px solid var(--ink)}
+  .trust-head{margin-bottom:80px;max-width:820px}
+  .trust-head .label{margin-bottom:18px;display:inline-block;background:var(--lime);padding:6px 12px}
+  .trust-head h2 em{background:var(--ink);color:var(--lime);font-style:normal;padding:0 .12em}
+  .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .trust-card{border:2px solid var(--ink);background:var(--card);padding:32px 28px;position:relative}
+  .trust-card:nth-child(2){background:var(--lime)}
+  .trust-card:nth-child(3){background:var(--ink);color:var(--bg)}
+  .trust-card:nth-child(3) h3{color:var(--bg)}
+  .trust-card .num{font-family:var(--disp);font-weight:900;font-size:64px;line-height:.9;margin-bottom:20px;letter-spacing:-.04em}
+  .trust-card h3{margin-bottom:14px;max-width:16ch}
+  .trust-card p{font-size:15px;font-weight:500}
+  @media (max-width:860px){.trust-grid{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{background:var(--lime);padding:100px 0;border-bottom:2px solid var(--ink)}
+  .faq h2{margin-bottom:60px}
+  .faq details{border-top:2px solid var(--ink);padding:24px 0}
+  .faq details:last-of-type{border-bottom:2px solid var(--ink)}
+  .faq summary{font-family:var(--disp);font-weight:800;font-size:clamp(20px,2.4vw,28px);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;text-transform:uppercase;letter-spacing:-.01em;line-height:1.1}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:42px;font-weight:900;line-height:1;background:var(--ink);color:var(--lime);width:44px;height:44px;display:grid;place-items:center;flex-shrink:0}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin-top:18px;max-width:64ch;font-weight:500;font-size:17px}
+
+  /* CTA */
+  .cta{padding:140px 0;text-align:center}
+  .cta .label{background:var(--red);color:#fff;padding:6px 12px;margin-bottom:32px;display:inline-block}
+  .cta h2{max-width:18ch;margin:0 auto}
+  .cta h2 em{font-style:normal;background:var(--lime);padding:0 .1em;transform:rotate(-1deg);display:inline-block}
+  .cta p{max-width:42ch;margin:32px auto 0;font-size:20px;font-weight:500}
+  .cta-btn{display:inline-block;margin-top:48px;padding:22px 44px;background:var(--ink);color:var(--lime);border:4px solid var(--ink);font-family:var(--disp);font-size:16px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;transition:all .15s}
+  .cta-btn:hover{background:var(--lime);color:var(--ink);transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:var(--bg);padding:48px 0;font-family:var(--disp);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><span>ECO</span>SHOP</a>
+    <ul>
+      <li><a href="#flags">Прапори</a></li>
+      <li><a href="#check">Чек-лист</a></li>
+      <li><a href="#trust">Ми</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Зв'язатись з нами →</a>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>42% eco-claims — брехня</span>
+    <span>7 прапорів · 2 хвилини</span>
+    <span>ECGT Directive · 27.09.2026</span>
+    <span>QR на кожному SKU</span>
+    <span>Publilc changelog</span>
+    <span>Response 24h з іменем</span>
+    <span>42% eco-claims — брехня</span>
+    <span>7 прапорів · 2 хвилини</span>
+    <span>ECGT Directive · 27.09.2026</span>
+    <span>QR на кожному SKU</span>
+    <span>Publilc changelog</span>
+    <span>Response 24h з іменем</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Greenwashing? <span>Досить.</span><br><em>Natural</em> нічого не означає.</h1>
+    <div class="hero-sub">
+      <p>Поглянь на етикетку засобу для прання. Знайди "natural". Тепер знайди пояснення, що саме в ньому natural. Склад? Упаковка? Процес? Якщо єдине, що ти бачиш — слово і зелений листочок — це класичний <strong>greenwashing</strong>. 42% eco-claims на EU-ринку — саме такі.</p>
+      <div class="stats">
+        <div><b>7</b><span>Red flags</span></div>
+        <div><b>2 хв</b><span>На перевірку</span></div>
+        <div><b>42%</b><span>Fail у EU</span></div>
+        <div><b>24h</b><span>SLA у нас</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stat">
+  <div class="wrap stat-grid">
+    <div>
+      <div class="label">Baseline ринку EU</div>
+      <div class="huge">42<span class="pct">%</span></div>
+    </div>
+    <div>
+      <p>eco-claims на європейському ринку <strong>не мають доказів</strong> або прямо оманливі.</p>
+      <div class="src">European Commission · 2024 · N=232</div>
+    </div>
+  </div>
+</section>
+
+<section class="flags" id="flags">
+  <div class="wrap">
+    <header>
+      <h2>Три з семи. <em>Fail-pattern.</em></h2>
+      <p>Ти можеш перевірити це сам/сама. 30 секунд на кожен.</p>
+    </header>
+
+    <article class="flag">
+      <div class="flag-num">01</div>
+      <div class="flag-body">
+        <div class="label">Прапор №1</div>
+        <h3>"Natural", "eco", "green" — без жодного пояснення</h3>
+        <p>"Містить натуральні компоненти" — це не інформація. Вода — теж natural. Формальдегід — теж натуральний.</p>
+        <p>Чесний бренд пише: "98% рослинних ПАР на основі SCI з кокосу". Різниця — у тому, чи можна довести у суді.</p>
+      </div>
+      <div class="flag-card">
+        <h4>Як перевірити</h4>
+        <p>Ищи на етикетці відсоток + конкретний інгредієнт + джерело. Немає? — це слоган, а не обіцянка.</p>
+      </div>
+    </article>
+
+    <article class="flag">
+      <div class="flag-num">03</div>
+      <div class="flag-body">
+        <div class="label">Прапор №3</div>
+        <h3>Сертифікат, який не гуглиться</h3>
+        <p>Ecocert, COSMOS, EU Ecolabel, Cradle to Cradle, Nordic Swan — реальні: сайт, реєстр, audit.</p>
+        <p>"Eco Pure Certified" — намалював сам, дав сам собі. Self-certification = 0 цінності.</p>
+      </div>
+      <div class="flag-card">
+        <h4>Як перевірити</h4>
+        <p>Google: назва сертифіката. Немає окремого сайту з реєстром — це fake. Для UA додай <strong>organicstandard.ua</strong>.</p>
+      </div>
+    </article>
+
+    <article class="flag">
+      <div class="flag-num">05</div>
+      <div class="flag-body">
+        <div class="label">Прапор №5</div>
+        <h3>На сайті немає повного INCI-складу</h3>
+        <p>"Натуральні масла, рослинні екстракти, фітокомпоненти" — це НЕ склад. Це рекламний текст.</p>
+        <p>Склад — це "Aqua, Sodium Cocoyl Isethionate, Coco-Glucoside, Glycerin…" — кожен пункт перевіряється.</p>
+      </div>
+      <div class="flag-card">
+        <h4>Як перевірити</h4>
+        <p>Зайди на картку товару. Знайди розділ "склад". Якщо не можеш знайти SLS або будь-який конкретний інгредієнт — мінімум роботи не зроблено.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="check" id="check">
+  <div class="wrap">
+    <div class="check-intro">
+      <h2>Чек-лист.<br>7 питань. <em>Yes / No.</em></h2>
+      <p>2 хвилини. Бінарний score. Підсумуй відповіді "так" — і подивись на інтерпретацію нижче.</p>
+    </div>
+    <ol class="check-list">
+      <li>
+        <div class="q">
+          <span class="q-title">"Natural / eco / green" з поясненням ЧОГО саме?</span>
+          <span class="q-desc">Шукай відсоток + інгредієнт + джерело. "98% рослинних ПАР з кокосу" — так. "Natural formula" — ні.</span>
+        </div>
+      </li>
+      <li>
+        <div class="q">
+          <span class="q-title">Упаковка має код переробки + refill опцію?</span>
+          <span class="q-desc">Код 1 / 2 / 4 / 5 на дні, інструкція, куди здати в Україні, альтернатива одноразовій пляшці.</span>
+        </div>
+      </li>
+      <li>
+        <div class="q">
+          <span class="q-title">Логотипи сертифікатів гугляться?</span>
+          <span class="q-desc">Ecocert, EU Ecolabel, Nordic Swan — мають окремий сайт і публічний реєстр. Самопридумані — fake.</span>
+        </div>
+      </li>
+      <li>
+        <div class="q">
+          <span class="q-title">Біорозкладність — відсоток + стандарт тесту?</span>
+          <span class="q-desc">"98.3% за 28 днів за OECD 301B, лабораторія Eurofins" — так. "М'яка до природи" — ні.</span>
+        </div>
+      </li>
+      <li>
+        <div class="q">
+          <span class="q-title">Повний INCI-склад доступний?</span>
+          <span class="q-desc">"Aqua, Sodium Cocoyl Isethionate, Glycerin…" — так. "Натуральні масла, рослинні екстракти" — ні.</span>
+        </div>
+      </li>
+      <li>
+        <div class="q">
+          <span class="q-title">Публічна відповідь на скарги ≤24 год?</span>
+          <span class="q-desc">З ім'ям конкретної людини, з компенсацією. "Напишіть у Direct" і видалені коментарі — fail.</span>
+        </div>
+      </li>
+      <li>
+        <div class="q">
+          <span class="q-title">Публічний changelog формули?</span>
+          <span class="q-desc">Дата + причина + testing delta. "Ми нічого не міняли роками" — підозріло.</span>
+        </div>
+      </li>
+    </ol>
+    <div class="score-legend">
+      <div class="g1">
+        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.5" aria-hidden="true">
+          <path d="M6 25 L19 38 L42 10"/>
+        </svg>
+        <b>6–7</b>
+        <span>Trusted. Купуй спокійно.</span>
+      </div>
+      <div class="g2">
+        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.5" aria-hidden="true">
+          <path d="M24 4 L46 42 L2 42 Z"/>
+          <line x1="24" y1="18" x2="24" y2="30"/>
+          <rect x="21.5" y="34" width="5" height="5" fill="currentColor" stroke="none"/>
+        </svg>
+        <b>4–5</b>
+        <span>Conditional. Спитай перед покупкою.</span>
+      </div>
+      <div class="g3">
+        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.5" aria-hidden="true">
+          <path d="M9 9 L39 39 M39 9 L9 39"/>
+        </svg>
+        <b>0–3</b>
+        <span>Fail. Обирай інший.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="trust">
+  <div class="wrap">
+    <div class="trust-head">
+      <span class="label">ECOSHOP / OUR STANCE</span>
+      <h2>Ми <em>не кращі</em> за всіх. Ми — ті, кого можна перевірити.</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="num">01</div>
+        <h3>QR на кожному SKU</h3>
+        <p>Відскануй — побачиш 100% інгредієнтів за INCI, фото фабрики, номер сертифіката, тести біорозкладності з методом і датою.</p>
+      </div>
+      <div class="trust-card">
+        <div class="num">02</div>
+        <h3>Публічний changelog</h3>
+        <p>Кожна зміна формули — з датою і поясненням. Не боїмося показати, коли щось пішло не так.</p>
+      </div>
+      <div class="trust-card">
+        <div class="num">03</div>
+        <h3>Відповіді ≤24 години</h3>
+        <p>Публічно, з ім'ям конкретної людини. Не "наша команда". Марта. Сашко. Оля.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>FAQ.</h2>
+    <details open>
+      <summary>Чи всі еко-бренди в Україні роблять greenwashing?</summary>
+      <p>Ні. Провідні українські бренди у zero-waste (Ecogrizzly, Futuroom, GreenBag, No Waste Shop) чесніші за масовий ринок, хоч і різною мірою. Greenwashing частіше у великих FMCG, які додають "eco-лінію" без реформулювання виробництва.</p>
+    </details>
+    <details>
+      <summary>Який сертифікат найнадійніший для побутової хімії?</summary>
+      <p>EU: EU Ecolabel (державний), Nordic Swan, Cradle to Cradle. UA: OrganicStandard. Сертифікат підтверджує ЧАСТИНУ параметрів, не всі — читай критерії.</p>
+    </details>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap">
+    <span class="label">Твій хід</span>
+    <h2>Не віриш нам? <em>Перевір.</em></h2>
+    <p>Відкрий будь-який SKU, відскануй QR — отримай повний transparency report. 7/7 — це не claim, це tested.</p>
+    <a href="#" class="cta-btn">Запустити QR-перевірку</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 ECOSHOP · Refill. Прозоро. Без стресу.</div>
+    <div>Київ · info@ecoshop.ua</div>
+  </div>
+</footer>
+
+</body>
+</html>
